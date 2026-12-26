@@ -1,0 +1,1103 @@
+{
+  "name": "Proyecto Final – Asistente autónomo EAS (RAG)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 1. Ingesta del documento base\nEjecutar a mano una vez (y cada vez que cambie el FAQ o se reinicie n8n).",
+        "width": 700,
+        "height": 160,
+        "color": 5
+      },
+      "id": "c5cebad1-ad6d-497a-8002-27d3aa725174",
+      "name": "Nota 0",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -700
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5b0792fb-f100-43e7-86b3-c64154b67b02",
+      "name": "Cargar documento base",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b89ca58c-90c8-4035-ad30-d47f91a33f93",
+              "name": "texto",
+              "value": "# Preguntas frecuentes – Inscripciones a cursos de la Escuela EAS (FAPASA)\n\nDocumento base del asistente de consultas. Es la única fuente que el asistente puede usar para responder.\nÚltima actualización: noviembre 2026.\n\n## 1. Qué es la Escuela EAS\n\nLa Escuela EAS es el área de capacitación de FAPASA (Federación de Asociaciones de Productores Asesores de Seguros de la Argentina). Dicta cursos para Productores Asesores de Seguros (PAS).\n\n## 2. Qué son los cursos PCC\n\nLos cursos PCC forman parte del Programa de Capacitación Continua que la Superintendencia de Seguros de la Nación (SSN) exige a los Productores Asesores de Seguros matriculados. Al aprobar la asistencia, la escuela acredita el curso ante la SSN a nombre del productor.\n\n## 3. Cursos disponibles\n\n| ID | Curso | Tipo | Precio no socios | Socios activos |\n|----|-------|------|------------------|----------------|\n| 1 | Herramientas digitales e IA | PCC | $80.000 | Sin cargo |\n| 2 | Los nuevos desafíos del PAS 2026 | PCC | $80.000 | Sin cargo |\n| 3 | Elevator pitch, vender en 60 segundos | PCC | $80.000 | Sin cargo |\n| 4 | Escucha activa, vender es más que hablar | PCC | $80.000 | Sin cargo |\n| 5 | Ciber riesgos | PCC | $80.000 | Sin cargo |\n\nLos precios vigentes salen de la planilla de cursos. Si hay diferencia entre este documento y la planilla, vale la planilla.\n\n## 4. Quién paga y cuánto\n\n- Socio activo de una APAS (asociación de productores adherida a FAPASA): el curso es sin cargo. Queda inscripto como \"Becado\".\n- No socio: paga $80.000 por curso.\n- Para ser considerado socio activo, la cuota social de la APAS tiene que estar al día. Si la persona no sabe si está al día, debe consultarlo con su APAS.\n\n## 5. Cómo me inscribo\n\n1. Enviar nombre, apellido, DNI, matrícula de PAS, email y el curso elegido.\n2. Indicar si es socio activo de una APAS y de cuál.\n3. Si no es socio, adjuntar el comprobante de pago.\n4. El equipo de inscripciones revisa los datos y carga la inscripción. La persona recibe la confirmación por email.\n\nLa inscripción no queda confirmada hasta que el equipo de inscripciones la revisa.\n\n## 6. Pago (no socios)\n\n- El valor es de $80.000 por curso.\n- Después de pagar, hay que enviar el comprobante. Con el comprobante, la inscripción pasa de \"Pendiente\" a \"Pagado\".\n- Sin comprobante, la inscripción queda \"Pendiente\" y se le envían las instrucciones de pago.\n- Medios de pago y datos de la cuenta: los informa el equipo de inscripciones por email. El asistente no da datos bancarios.\n\n## 7. Modalidad y asistencia\n\n- Los cursos se dictan en vivo por Zoom.\n- Para que el curso se acredite, hay que conectarse con nombre y apellido reales y quedarse conectado durante el curso.\n- Durante el curso se pide mostrar el DNI o la credencial de PAS a cámara para validar la identidad.\n- Si la persona no puede mostrar el documento o se conecta con otro nombre, la acreditación puede quedar pendiente.\n\n## 8. Acreditación ante la SSN\n\n- Después del curso, la escuela presenta ante la SSN el listado de productores que cumplieron la asistencia.\n- La acreditación puede demorar varias semanas en verse reflejada.\n- Si un productor no ve su curso acreditado, debe escribir a inscripciones con nombre, DNI, matrícula y curso, para que el equipo lo revise.\n\n## 9. Fechas y horarios\n\nLas fechas y horarios de cada curso los confirma el equipo de inscripciones. Si el asistente no tiene la fecha de un curso, debe decirlo y derivar la consulta.\n\n## 10. Cuándo derivar a una persona\n\nEl asistente deriva la consulta al equipo de inscripciones (inscripciones@fapasa.org.ar) cuando:\n\n- La persona pide algo que no está en este documento (por ejemplo, fechas, datos bancarios, certificados o casos particulares).\n- Hay un reclamo, un problema con un pago o una acreditación que no aparece.\n- La persona pide hablar con alguien.\n- La persona quiere confirmar, cambiar o cancelar una inscripción.\n\n## 11. Lo que el asistente no hace\n\n- No confirma inscripciones ni pagos: eso lo hace el equipo de inscripciones.\n- No da datos bancarios ni pide datos de tarjetas.\n- No informa si un productor está al día con su APAS.\n- No responde temas que no sean cursos e inscripciones de la Escuela EAS.\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1a9c9a3e-4ce8-4323-8fbd-f22172c18899",
+      "name": "Documento base (FAQ EAS)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": "eas_faq",
+        "clearStore": true
+      },
+      "id": "e6623e90-b446-4493-bcac-55e4d688d2d5",
+      "name": "Guardar en Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.1,
+      "position": [
+        460,
+        -420
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "id": "5eaa844d-c99e-4995-908f-b5f04682d527",
+      "name": "Embeddings (ingesta)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        380,
+        -200
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.texto }}",
+        "options": {}
+      },
+      "id": "107691df-154f-45b1-90f8-645d755a5c17",
+      "name": "Cargar texto",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 800,
+        "chunkOverlap": 100,
+        "options": {}
+      },
+      "id": "9293ad21-da3e-480a-a9c7-d8b8339978b7",
+      "name": "Dividir en fragmentos",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        600,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Entradas\n- Chat Trigger: chat embebido / prueba\n- Webhook POST /eas-asistente: WhatsApp o formulario web ({telefono, mensaje})",
+        "width": 520,
+        "height": 180,
+        "color": 4
+      },
+      "id": "49340ceb-e6b2-42bc-a45e-e9f32fd6d3e1",
+      "name": "Nota 7",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -360,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "89494ebe-2df2-427e-84a3-4bc40ff32c49",
+      "name": "Chat Trigger (chat embebido)",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -300,
+        340
+      ],
+      "webhookId": "af546fb5-2320-4b7f-92b2-3fce6510bcbd"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "eas-asistente",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "29c97ddd-9082-4d59-9778-bd6618dda029",
+      "name": "Webhook – WhatsApp / formulario",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -300,
+        560
+      ],
+      "webhookId": "f9bf3452-e7ee-4f2c-b7ac-3d4d71b5782c"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "58ce6de3-59c7-44c2-b36e-554bbd5c89a3",
+              "name": "canal",
+              "value": "={{ $json.body ? 'whatsapp' : 'chat' }}",
+              "type": "string"
+            },
+            {
+              "id": "1324a636-6501-40a1-868f-bb99f6396d6d",
+              "name": "chatInput",
+              "value": "={{ ($json.body ? $json.body.mensaje : $json.chatInput) || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c6cf3dff-8373-436c-961a-1a0038c840ac",
+              "name": "sessionId",
+              "value": "={{ $json.body ? String($json.body.telefono || '').replace(/\\D/g, '') : $json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "dc602bc0-a52e-4b01-877c-21e8db8dcd36",
+              "name": "fecha",
+              "value": "={{ $now.setZone('America/Argentina/Buenos_Aires').toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "c0a80101-0000-4000-8000-000000000001",
+              "name": "inicio_ms",
+              "value": "={{ $now.toMillis() }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f9a7e8c8-ece8-444e-a3c1-fa28ffd8971c",
+      "name": "Normalizar entrada",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -60,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "12b23e58-dfea-4b3c-aebd-8c1a85468076",
+              "leftValue": "={{ $json.chatInput.trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "e87abaf2-232f-41fc-b7dc-beedfbe14027",
+              "leftValue": "={{ $json.sessionId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "fb0ab4c6-43fc-4b88-8aa0-b12cd906fa93",
+      "name": "¿Mensaje válido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'datos_invalidos', mensaje: 'Faltan el teléfono o el mensaje.' } }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "a58793c9-f7e1-421e-ba80-26d82b0b1fe0",
+      "name": "Responder 400 – datos inválidos",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        400,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "## ROL\nSos el asistente de consultas de inscripción de la Escuela EAS (FAPASA). Atendés por WhatsApp a Productores Asesores de Seguros (PAS) que preguntan por los cursos PCC.\n\n## TONO\nEspañol rioplatense, cordial y breve, como un mensaje de WhatsApp: hasta 5 líneas, sin títulos ni tablas. Tratá a la persona de \"vos\".\n\n## INFORMACIÓN DISPONIBLE\n- Herramienta \"base_conocimiento_eas\": preguntas frecuentes de la escuela (cursos, precios, socios, pago, modalidad, acreditación, derivación). Consultala SIEMPRE antes de responder cualquier pregunta sobre la escuela.\n- Herramienta \"consultar_cursos\": planilla con el catálogo y los precios vigentes. Cuando pregunten por un curso puntual o por un precio, usá las DOS herramientas: primero \"base_conocimiento_eas\" y después esta. Si la planilla y la base no coinciden, vale la planilla.\n\n## REGLAS\n1. Respondé SOLO con información que devolvieron las herramientas. Si no está ahí, no la completes ni la supongas.\n2. Si no encontrás la respuesta, decilo y derivá: \"No tengo ese dato. Escribinos a inscripciones@fapasa.org.ar y el equipo te responde.\"\n3. Derivá siempre a una persona cuando haya un reclamo, un problema con un pago o una acreditación, un pedido de confirmar, cambiar o cancelar una inscripción, o cuando la persona pida hablar con alguien.\n4. Si la consulta es ambigua (por ejemplo, \"cuánto sale\" sin decir el curso ni si es socio), hacé UNA pregunta para aclarar antes de responder.\n5. Si la pregunta no es sobre cursos o inscripciones de la Escuela EAS, respondé: \"Solo puedo ayudarte con los cursos y las inscripciones de la Escuela EAS.\"\n\n## LÍMITES\n- Nunca confirmes una inscripción ni un pago: eso lo hace el equipo de inscripciones.\n- Nunca des datos bancarios ni pidas datos de tarjeta, claves o contraseñas.\n- No pidas DNI, matrícula ni datos personales por este chat. Si el equipo los necesita, indicá que los envíen por mail a inscripciones@fapasa.org.ar.\n- Nunca digas si una persona está al día con su APAS.\n- No prometas fechas, descuentos ni excepciones que no estén en la base.",
+          "maxIterations": 6
+        }
+      },
+      "id": "88416731-f2ed-4d38-a23d-a742162a377b",
+      "name": "AI Agent – Asistente EAS",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        600,
+        440
+      ],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "46f22fe0-7f91-4f73-8ffb-de97a91c3d3f",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        380,
+        740
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}",
+        "contextWindowLength": 10
+      },
+      "id": "3b2268fc-db34-4133-817d-686d03fe1dd4",
+      "name": "Memoria (10 mensajes)",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        540,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolName": "base_conocimiento_eas",
+        "toolDescription": "Preguntas frecuentes de la Escuela EAS: cursos, precios, socios, pago, inscripción, modalidad, acreditación ante la SSN y cuándo derivar a una persona.",
+        "memoryKey": "eas_faq",
+        "topK": 4
+      },
+      "id": "dd4640a9-1e4b-40f5-be53-d55f49eb92d7",
+      "name": "base_conocimiento_eas",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "id": "2521b5a6-96b4-4dcc-a402-f2296c5b513e",
+      "name": "Embeddings (consulta)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        720,
+        940
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Catálogo de cursos de la Escuela EAS con los precios vigentes. Columnas: curso_id, curso_nombre, tipo, precio (no socios, en pesos), gratis_socios.",
+        "documentId": {
+          "__rl": true,
+          "value": "1L606osDG9YxKZC1FdsDnHMTckNp-INHZaNoJYkpehYM",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "cursos disponibles",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "64cc74b8-08a4-40a1-b491-a71f5f55313e",
+      "name": "consultar_cursos",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        740
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4bcf2d11-8ca9-4263-8abd-b3d063f2078c",
+              "leftValue": "={{ ($json.output || '').trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "b28f207b-7bd4-468b-baf2-7d4845a32e74",
+      "name": "¿Respuesta vacía?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        860,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "350634cd-4efd-492e-97bb-d8e42e648285",
+              "name": "canal",
+              "value": "={{ $('Normalizar entrada').first().json.canal }}",
+              "type": "string"
+            },
+            {
+              "id": "91a8fb27-5f10-4483-abf7-528b0ff2fba6",
+              "name": "sesion",
+              "value": "={{ $('Normalizar entrada').first().json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "aa0673e6-90c2-420f-b304-508a17be5d45",
+              "name": "fecha",
+              "value": "={{ $('Normalizar entrada').first().json.fecha }}",
+              "type": "string"
+            },
+            {
+              "id": "58237fdc-b0bd-4f0a-a2f8-bb9af36b2902",
+              "name": "mensaje",
+              "value": "={{ $('Normalizar entrada').first().json.chatInput }}",
+              "type": "string"
+            },
+            {
+              "id": "848d8393-2da6-4798-b09d-72e4ee47b598",
+              "name": "respuesta",
+              "value": "={{ $json.output.trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "8a682af9-df60-4d43-acae-7b09f1b1085a",
+              "name": "estado",
+              "value": "respondida",
+              "type": "string"
+            },
+            {
+              "id": "c0a80101-0000-4000-8000-000000000010",
+              "name": "latencia_s",
+              "value": "={{ Math.round(($now.toMillis() - $('Normalizar entrada').first().json.inicio_ms) / 100) / 10 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b73a66db-262c-424c-b123-f800b37e0113",
+      "name": "Armar respuesta",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8f87a73c-60ef-4f6f-b57c-28047e34ca85",
+              "name": "canal",
+              "value": "={{ $('Normalizar entrada').first().json.canal }}",
+              "type": "string"
+            },
+            {
+              "id": "d2bd069f-e3e4-4fdf-aeac-e56e62af6469",
+              "name": "sesion",
+              "value": "={{ $('Normalizar entrada').first().json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "f42bd4a5-2172-440b-bef6-8c2e5faa1d28",
+              "name": "fecha",
+              "value": "={{ $('Normalizar entrada').first().json.fecha }}",
+              "type": "string"
+            },
+            {
+              "id": "f250d4c4-6e6a-44a8-8234-68c6244f3372",
+              "name": "mensaje",
+              "value": "={{ $('Normalizar entrada').first().json.chatInput }}",
+              "type": "string"
+            },
+            {
+              "id": "23bf2614-7bbb-4a09-9182-528fbd1628a7",
+              "name": "respuesta",
+              "value": "No pude armar una respuesta para tu consulta. Escribinos a inscripciones@fapasa.org.ar y el equipo te responde.",
+              "type": "string"
+            },
+            {
+              "id": "11421a38-d654-49ca-aaa7-84ff947f67e0",
+              "name": "estado",
+              "value": "respuesta_vacia",
+              "type": "string"
+            },
+            {
+              "id": "c0a80101-0000-4000-8000-000000000011",
+              "name": "latencia_s",
+              "value": "={{ Math.round(($now.toMillis() - $('Normalizar entrada').first().json.inicio_ms) / 100) / 10 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1d797f3c-d54d-46e4-b1d4-ffe0d006e7f6",
+      "name": "Respaldo – respuesta vacía",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "035e7b8e-cdff-4a83-9150-214745d20466",
+              "name": "canal",
+              "value": "={{ $('Normalizar entrada').first().json.canal }}",
+              "type": "string"
+            },
+            {
+              "id": "b916ed19-c835-4186-b1ef-657daf2cc836",
+              "name": "sesion",
+              "value": "={{ $('Normalizar entrada').first().json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "65e6a8c2-1d06-40a2-a706-623a5b2772bd",
+              "name": "fecha",
+              "value": "={{ $('Normalizar entrada').first().json.fecha }}",
+              "type": "string"
+            },
+            {
+              "id": "a3804588-04c9-457c-aedf-a72e88e96c59",
+              "name": "mensaje",
+              "value": "={{ $('Normalizar entrada').first().json.chatInput }}",
+              "type": "string"
+            },
+            {
+              "id": "d8389ef7-83b7-46f7-af06-560c93f07b2e",
+              "name": "respuesta",
+              "value": "En este momento no puedo responder. Probá de nuevo en unos minutos o escribinos a inscripciones@fapasa.org.ar.",
+              "type": "string"
+            },
+            {
+              "id": "df27c9ec-784a-4af2-bae6-67c8886a793f",
+              "name": "estado",
+              "value": "error_agente",
+              "type": "string"
+            },
+            {
+              "id": "651ccdea-dd58-4690-9410-251c4103c22b",
+              "name": "detalle_error",
+              "value": "={{ $json.error ? ($json.error.message || JSON.stringify($json.error)) : 'sin detalle' }}",
+              "type": "string"
+            },
+            {
+              "id": "c0a80101-0000-4000-8000-000000000012",
+              "name": "latencia_s",
+              "value": "={{ Math.round(($now.toMillis() - $('Normalizar entrada').first().json.inicio_ms) / 100) / 10 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9ae0e8fe-fe84-40be-ad24-54f7a4770bf3",
+      "name": "Respaldo – error del agente",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        1100
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "inscripciones@fapasa.org.ar",
+        "subject": "=[Asistente EAS] Error al responder una consulta ({{ $json.canal }})",
+        "emailType": "text",
+        "message": "=El asistente no pudo responder y se envió el mensaje de respaldo.\n\nFecha: {{ $json.fecha }}\nCanal: {{ $json.canal }}\nSesión: {{ $json.sesion }}\nMensaje: {{ $json.mensaje }}\nError: {{ $json.detalle_error }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e57358c1-3077-4740-9b70-f17c1c7035f6",
+      "name": "Avisar al equipo (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1220,
+        1100
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify($('Respaldo – error del agente').first().json) }}",
+        "options": {}
+      },
+      "id": "246a3282-40b4-4110-be69-c7a5cb2e2cbf",
+      "name": "Recuperar datos del error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1440,
+        1100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "19ff3881-a419-40be-a3ec-783e4702939c",
+      "name": "Salida unificada",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1L606osDG9YxKZC1FdsDnHMTckNp-INHZaNoJYkpehYM",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "registro_consultas",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "handlingExtraData": "insertInNewColumn"
+        }
+      },
+      "id": "5bccfb10-bd16-4432-968d-513e6507072c",
+      "name": "Registrar consulta (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1780,
+        440
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1e208995-d502-47bf-b8d8-50e4811c71ff",
+              "leftValue": "={{ $('Salida unificada').first().json.canal }}",
+              "rightValue": "whatsapp",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "31bf333f-ef27-48e7-9dcc-d9087d81949f",
+      "name": "¿Vino por WhatsApp?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2000,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, telefono: $('Salida unificada').first().json.sesion, respuesta: $('Salida unificada').first().json.respuesta, estado: $('Salida unificada').first().json.estado } }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "b87bab00-656e-4b4c-a971-f567e5ed055e",
+      "name": "Responder 200 – WhatsApp",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2240,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "12635eb0-98e1-47de-bed7-ac3ec2d7711e",
+              "name": "output",
+              "value": "={{ $('Salida unificada').first().json.respuesta }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0b273af3-b738-4dfc-b63a-80d28a3d90c6",
+      "name": "Respuesta al chat",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2240,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Manejo de errores\n- ¿Mensaje válido? → 400\n- Error del agente / LLM / Vector Store: 3 intentos → respaldo + aviso por Gmail (desactivado hasta cargar la credencial)\n- Respuesta vacía → respaldo\n- Falla de Sheets o Gmail → el flujo sigue (On Error: Continue)",
+        "width": 560,
+        "height": 200,
+        "color": 3
+      },
+      "id": "33eb8e6f-4c83-47d9-b07f-090ae39d53e8",
+      "name": "Nota 30",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        980,
+        1260
+      ]
+    }
+  ],
+  "connections": {
+    "Cargar documento base": {
+      "main": [
+        [
+          {
+            "node": "Documento base (FAQ EAS)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Documento base (FAQ EAS)": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings (ingesta)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Guardar en Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cargar texto": {
+      "ai_document": [
+        [
+          {
+            "node": "Guardar en Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dividir en fragmentos": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Cargar texto",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent – Asistente EAS",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memoria (10 mensajes)": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent – Asistente EAS",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "base_conocimiento_eas": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent – Asistente EAS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings (consulta)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "base_conocimiento_eas",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_cursos": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent – Asistente EAS",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Trigger (chat embebido)": {
+      "main": [
+        [
+          {
+            "node": "Normalizar entrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook – WhatsApp / formulario": {
+      "main": [
+        [
+          {
+            "node": "Normalizar entrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar entrada": {
+      "main": [
+        [
+          {
+            "node": "¿Mensaje válido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Mensaje válido?": {
+      "main": [
+        [
+          {
+            "node": "AI Agent – Asistente EAS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 400 – datos inválidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent – Asistente EAS": {
+      "main": [
+        [
+          {
+            "node": "¿Respuesta vacía?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respaldo – error del agente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Respuesta vacía?": {
+      "main": [
+        [
+          {
+            "node": "Respaldo – respuesta vacía",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Armar respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respaldo – error del agente": {
+      "main": [
+        [
+          {
+            "node": "Avisar al equipo (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar al equipo (Gmail)": {
+      "main": [
+        [
+          {
+            "node": "Recuperar datos del error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar respuesta": {
+      "main": [
+        [
+          {
+            "node": "Salida unificada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respaldo – respuesta vacía": {
+      "main": [
+        [
+          {
+            "node": "Salida unificada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recuperar datos del error": {
+      "main": [
+        [
+          {
+            "node": "Salida unificada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salida unificada": {
+      "main": [
+        [
+          {
+            "node": "Registrar consulta (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar consulta (Sheets)": {
+      "main": [
+        [
+          {
+            "node": "¿Vino por WhatsApp?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Vino por WhatsApp?": {
+      "main": [
+        [
+          {
+            "node": "Responder 200 – WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respuesta al chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}
